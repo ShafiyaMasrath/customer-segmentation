@@ -5,17 +5,12 @@ from sklearn.preprocessing import StandardScaler
 import matplotlib.pyplot as plt
 import joblib
 
-# Load dataset
 data = pd.read_csv('data/mall_customers.csv')
-
-# Select features for clustering
 X = data[['Annual Income (k$)', 'Spending Score (1-100)']]
 
-# Scale features
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
-# ----- Step 1: Elbow Method -----
 inertia = []
 K = range(1, 11)
 for k in K:
